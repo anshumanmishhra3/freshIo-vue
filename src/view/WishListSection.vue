@@ -11,6 +11,5 @@ import { authStore } from '../store/auth';
 const proudct = proudctStore();
 proudct.forEach((ele)=>{
    console.log(ele);
-   
 })
 </script>

@@ -1,19 +1,19 @@
 <template>
   <header class="bg-white shadow-md">
 
-    <nav class="flex items-center justify-between h-[5rem]">
+    <nav class="flex items-center justify-evenly md:justify-between h-[5rem]">
       <!-- Logo -->
       <router-link :to="'/'">
 
       <img
         src="https://demo2.pavothemes.com/freshio/wp-content/uploads/2020/08/logo.svg"
         alt="logo"
-        class="md:h-14 md:pl-12 mr-8 h-14 cursor-pointer"
+        class="md:h-14 md:pl-12  h-14 cursor-pointer"
       >
       </router-link>
       <!-- Search bar -->
       <div
-        class="hidden sm:flex border-2 rounded-2xl items-center h-8 pl-4 hover:bg-[#61df91]"
+        class="hidden sm:flex py-5 border-2 rounded-2xl items-center h-8 pl-4 hover:bg-[#61df91]"
       >
         <i :class="['fas', 'fa-search', 'pl-4', 'h-4']"></i>
         <input
@@ -27,7 +27,7 @@
 
       <!-- Icons -->
       
-      <div class="flex items-center md:mr-[1.7rem] space-x-4">
+      <div class="flex items-center pl-[1rem] ml-[1.6rem] md:mr-[1.7rem] space-x-4">
         <!-- Profile Icon -->
         <router-link :to="'/login'">
         <div
@@ -40,28 +40,27 @@
         
 
         <!-- Favorites Icon -->
-        <div
-          class="hidden md:flex relative items-center justify-center w-10 h-10 border-2 border-red-500 rounded-full cursor-pointer favorite-icon-hover"
-        > 
         <router-link :to="'/wishlist'">
-
-          <i class="fa fa-heart text-2xl"></i>
+        <div
+          class="md:flex relative text-center items-center justify-center md:w-10 md:h-10 w-14 h-14 border-2 border-red-500 rounded-full cursor-pointer favorite-icon-hover"
+        > 
+          <i class="fa fa-heart md:text-2xl text-4xl mt-[0.6rem] sm:mt-[0.3rem]"></i>
           <span
-            class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full"
+            class="absolute -top-1 -right-1 bg-red-500 text-white md:text-xs text-lg font-bold h-7 w-7 md:w-5 md:h-5 flex items-center justify-center rounded-full"
             >1</span
           >
-        </router-link>
         </div>
+        </router-link>
 
         <!-- Cart Icon -->
-        
+
         <router-link :to="'/cart'">
         <div
-          class="flex relative items-center justify-center md:w-10 md:h-10 w-16 h-16 border-2 border-yellow-500 rounded-full cursor-pointer cart-icon-hover"
+          class="md:flex relative text-center sm:items-center sm:justify-center  md:w-10 md:h-10 w-14 h-14 border-2 border-yellow-500 rounded-full cursor-pointer cart-icon-hover"
         >
-          <i class="fa fa-shopping-cart text-4xl sm:text-2xl"></i>
+          <i class="fa fa-shopping-cart sm:text-center text-3xl sm:mt-[0.1rem] mt-[0.6rem] sm:text-2xl"></i>
           <span
-            class="absolute -top-1 -right-1 bg-yellow-500 text-white text-lg sm:text-xs font-bold h-7 w-7 sm:w-5 sm:h-5 flex items-center justify-center rounded-full"
+            class="absolute -top-1 -right-1 bg-yellow-500 text-white text-lg sm:text-xs font-bold md:h-5 md:w-5 sm:w-5 sm:h-5 h-7 w-7 flex items-center justify-center rounded-full"
             >{{ product.qty }}</span
           >
         </div>
@@ -69,10 +68,10 @@
 
         <!-- Price -->
         <div class="hidden sm:flex items-center justify-center font-bold text-lg">
-          ₹{{ (product.totalCount).toFixed(2) }}
+          ${{ (product.totalCount).toFixed(2) }}
         </div>
         <button
-          class="flex md:hidden items-center justify-center text-4xl ml-10 font-bold"
+          class="flex md:hidden items-center  justify-center text-4xl font-bold"
           @click="toggleMenu"
         >
           &#9776;

@@ -7,4 +7,4 @@ import HomeSection from './view/HomeSection.vue';
 
 <template>
 <router-view></router-view>
-</template>
+</template> 

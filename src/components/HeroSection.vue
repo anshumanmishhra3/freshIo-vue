@@ -1,6 +1,6 @@
 <template>
   <section>
-    <div class="main-container">
+    <div class="main-container overflow-x-hidden overflow-y-hidden">
       <!-- Left Hero Section -->
       <div class="container-1 custom-hero-green">
         <img
@@ -29,7 +29,7 @@
       </div>
 
       <!-- Bottom Right Section -->
-      <div class="container-3 custon-hero-down-right flex flex-col">
+      <div class="sm:container-3 w-[24rem] rounded-md text-center  custon-hero-down-right flex flex-col">
         <h1 class="summer-sale text-white">Summer Sale</h1>
         <p class="discount-text">Flat 50% off</p>
         <p class="p-sub-heading text-white">

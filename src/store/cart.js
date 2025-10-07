@@ -6,6 +6,7 @@ export const productStore = defineStore("cartStore", {
   state: () => ({
     items: {},  
     wishlist : {},
+    currentColor : ''
   }),
 
   getters: {
@@ -49,7 +50,6 @@ export const productStore = defineStore("cartStore", {
       if (!this.items[userId]) {
         this.items[userId] = [];
       }
-
       const existing = this.items[userId].find((d) => d.id === item.id);
 
       if (existing) {
@@ -89,7 +89,7 @@ export const productStore = defineStore("cartStore", {
           autoClose : 1000,
         });
       } else {
-        this.wishlist[userId].push({ ...item, quantity: 1 });
+        this.wishlist[userId].push({ ...item, quantity: 1,currentColor: '#FF0000'});
         toast.success("Item added to wishlist",{
           autoClose : 1000,
         });
@@ -102,7 +102,7 @@ export const productStore = defineStore("cartStore", {
 
       if (!userId || !this.items[userId]) return;
       this.items[userId] = this.items[userId].filter((t) => t.id !== item.id);
-      toast.error("Item removed from cart", {
+      toast.success("Item removed from cart", {
         autoClose: 1000,
       });
     },
@@ -134,6 +134,13 @@ export const productStore = defineStore("cartStore", {
         this.removeItem(existing);
       }
     },
+    removeFromWishlist(){
+      alert('Hello');
+      const existing = this.items.find((d)=>d.id===item.id);
+      if(existing){
+        this.items.filter((existing)=>existing.id!=id)
+      }
+    }
   },
 
   persist: true,
